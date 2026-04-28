@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AIQUANT Technologies – One Pager</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cyan: #00d4e8;
+    --orange: #ff6b35;
+    --dark: #080c14;
+    --dark2: #0d1520;
+    --dark3: #111d2e;
+    --white: #f0f8ff;
+    --muted: #ccdff0;
+    --grad: linear-gradient(135deg, #00d4e8, #6c63ff, #ff6b35);
+
+    /* Light section palette */
+    --light-bg: #ffffff;
+    --light-heading: #0f2a5e;
+    --light-body: #3a4a6b;
+    --light-accent: #1565e8;
+    --light-border: #e2e8f5;
+    --light-dot: #1565e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    background: var(--dark);
+    padding-bottom: 0;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0,212,232,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(108,99,255,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,232,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,232,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 56px;
+    border-bottom: 1px solid rgba(0,212,232,0.12);
+  }
+
+  .logo-svg-wrap {
+    display: flex;
+    align-items: center;
+  }
+  /* Logo +20% from original 44px / 36px */
+  .logo-svg-wrap svg {
+    height: 58px;
+    width: auto;
+  }
+  .footer-svg svg {
+    height: 46px;
+    width: auto;
+  }
+
+  /* ISO badges enlarged */
+  .iso-badges {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .iso-badge {
+    border: 2px solid rgba(0,212,232,0.5);
+    border-radius: 50%;
+    width: 72px; height: 72px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--cyan);
+    text-align: center;
+    line-height: 1.4;
+    padding: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 40px;
+    align-items: center;
+    padding: 60px 56px 56px;
+  }
+
+  .hero-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-label::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--cyan);
+  }
+
+  h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+  }
+  h1 span { color: var(--cyan); }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 460px;
+    margin-bottom: 32px;
+    font-weight: 400;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cyan);
+    color: var(--dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    padding: 14px 28px;
+    text-decoration: none;
+    margin-bottom: 8px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .hero-circle-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+  }
+  .hero-circle {
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, rgba(0,212,232,0.22), rgba(108,99,255,0.15), rgba(8,12,20,0.95));
+    border: 2px solid rgba(0,212,232,0.35);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 80px rgba(0,212,232,0.15), inset 0 0 60px rgba(0,212,232,0.05);
+    overflow: hidden;
+  }
+  .hero-circle::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,212,232,0.15);
+  }
+  .hero-circle::after {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(108,99,255,0.15);
+  }
+
+  .orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgba(0,212,232,0.25);
+    animation: spin 20s linear infinite;
+  }
+  .orbit-ring:nth-child(1) { inset: -20px; animation-duration: 25s; }
+  .orbit-ring:nth-child(2) { inset: -50px; animation-direction: reverse; animation-duration: 35s; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .circle-inner {
+    z-index: 5;
+    text-align: center;
+  }
+  .circle-inner .big {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .circle-inner .small {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .wave-sep {
+    display: none;
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section {
+    padding: 64px 56px;
+    border-top: 1px solid rgba(0,212,232,0.12);
+  }
+  .light-section {
+    border-top: 1px solid #e2e8f5;
+  }
+
+  /* Fix 4: Single heading per section */
+  h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 36px;
+  }
+
+  /* Dark section heading */
+  .dark-section h2 {
+    color: var(--white);
+  }
+  .dark-section h2 em {
+    font-style: normal;
+    color: var(--cyan);
+  }
+
+  /* Light section heading */
+  .light-section h2 {
+    color: var(--light-heading);
+  }
+  .light-section h2 em {
+    font-style: normal;
+    color: var(--light-accent);
+  }
+
+  /* ── FIX 3: WHAT SETS US APART — WHITE BACKGROUND ── */
+  .diff-section {
+    background: var(--light-bg);
+  }
+
+  /* Fix 5: keypoint style matching industries section, but on white bg */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .diff-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid rgba(21,101,232,0.15);
+    background: rgba(21,101,232,0.03);
+  }
+  .diff-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--light-accent);
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(21,101,232,0.5);
+  }
+  .diff-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--light-body);
+    letter-spacing: 0.3px;
+  }
+
+  /* ── PLATFORMS ── */
+  .platforms-section { background: var(--dark); }
+
+  .platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .platform-card {
+    background: linear-gradient(135deg, rgba(0,212,232,0.05), rgba(108,99,255,0.05));
+    border: 1px solid rgba(0,212,232,0.15);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .platform-icon {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: rgba(0,212,232,0.1);
+    border: 2px solid rgba(0,212,232,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 20px;
+  }
+  .platform-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .platform-desc {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  /* ── FIX 3: SECTORS — WHITE BACKGROUND ── */
+  .sectors-section {
+    background: var(--light-bg);
+    padding: 64px 56px;
+  }
+
+  .sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .sector-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid rgba(21,101,232,0.15);
+    background: rgba(21,101,232,0.03);
+  }
+  .sector-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--light-accent);
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(21,101,232,0.5);
+  }
+  .sector-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--light-body);
+    letter-spacing: 0.3px;
+  }
+
+  /* ── TECH SCROLL ── */
+  .tech-scroll-wrap {
+    overflow: hidden;
+    padding: 24px 0;
+    background: rgba(0,212,232,0.03);
+    border-top: 1px solid rgba(0,212,232,0.08);
+    border-bottom: 1px solid rgba(0,212,232,0.08);
+    margin: 0 56px 0;
+  }
+  .tech-scroll {
+    display: flex;
+    gap: 48px;
+    animation: scrolltech 18s linear infinite;
+    white-space: nowrap;
+  }
+  .tech-scroll-item {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  @keyframes scrolltech {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── ENGINEERING ── */
+  .eng-section { background: var(--dark2); }
+
+  .eng-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .eng-card {
+    border-top: 3px solid;
+    padding: 28px 22px;
+    background: rgba(0,0,0,0.25);
+  }
+  .eng-card:nth-child(1) { border-color: var(--cyan); }
+  .eng-card:nth-child(2) { border-color: #6c63ff; }
+  .eng-card:nth-child(3) { border-color: var(--orange); }
+
+  .eng-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  .eng-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .eng-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .eng-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border: 1px solid rgba(0,212,232,0.2);
+    color: var(--cyan);
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .eng-card:nth-child(2) .eng-tag { border-color: rgba(108,99,255,0.3); color: #9b94ff; }
+  .eng-card:nth-child(3) .eng-tag { border-color: rgba(255,107,53,0.3); color: var(--orange); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(0,212,232,0.1);
+    padding: 44px 56px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,232,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .footer-left h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .footer-left p {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .contact-line {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .contact-line span { color: var(--cyan); }
+
+  @media print {
+    body { background: #080c14 !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <nav>
+    <div class="logo-svg-wrap">
+      <svg width="793" height="318" viewBox="0 0 793 318" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M256.31 317.86C252.91 317.86 249.46 316.97 246.33 315.09L203.52 292.14C200.45 290.49 196.75 290.55 193.73 292.29L155.86 314.09C147.18 319.09 136.39 319.09 127.71 314.09L14.12 248.71C5.41 243.7 0 234.34 0 224.3V93.53C0 83.49 5.41 74.14 14.12 69.12L127.71 3.75C136.39 -1.25 147.18 -1.25 155.86 3.75L269.45 69.13C278.16 74.14 283.57 83.5 283.57 93.54V217.88C283.57 228.43 275.36 237.42 264.82 237.8C253.75 238.19 244.65 229.34 244.65 218.35V106.96C244.65 102.51 242.27 98.4 238.41 96.18L147.99 44.14C144.15 41.93 139.42 41.93 135.58 44.14L45.16 96.18C41.3 98.4 38.92 102.51 38.92 106.96V210.88C38.92 215.33 41.3 219.44 45.16 221.66L135.58 273.7C139.42 275.91 144.15 275.91 147.99 273.7L186.02 251.81C195.17 246.55 204.27 248.02 214.73 253.79L265.92 281.45C274.88 286.82 278.43 298.31 273.51 307.53C269.97 314.16 263.23 317.86 256.31 317.86Z" fill="url(#paint0_linear_167_26165)"/>
+<path d="M140.169 185.05H102.009L94.759 206.17H71.6191L110.939 103.67H131.109L170.639 206.17H147.499L140.169 185.05ZM107.889 167.95H134.289L121.019 129.58L107.889 167.95Z" fill="#FDFEFF"/>
+<path d="M203.639 206.17H181.879V103.67H203.639V206.17Z" fill="#FDFEFF"/>
+<path d="M370.05 152.63H341.62L336.22 168.84H318.98L348.27 90.1504H363.29L392.74 168.84H375.5L370.04 152.63H370.05ZM346 139.49H365.67L355.78 110.04L346 139.49Z" fill="white"/>
+<path d="M417.341 168.84H401.131V90.1504H417.341V168.84Z" fill="white"/>
+<path d="M496.891 131.281C496.891 138.631 495.701 145.021 493.321 150.441C490.941 155.861 487.651 160.211 483.431 163.491L496.511 173.761L486.191 182.891L469.441 169.431C467.531 169.751 465.551 169.921 463.501 169.921C456.981 169.921 451.161 168.351 446.041 165.221C440.921 162.091 436.961 157.611 434.151 151.791C431.341 145.971 429.921 139.281 429.881 131.711V127.821C429.881 120.071 431.281 113.251 434.071 107.361C436.861 101.471 440.811 96.9506 445.911 93.7906C451.011 90.6406 456.841 89.0605 463.391 89.0605C469.941 89.0605 475.771 90.6406 480.871 93.7906C485.971 96.9406 489.911 101.461 492.711 107.361C495.501 113.251 496.901 120.051 496.901 127.761V131.271L496.891 131.281ZM480.461 127.711C480.461 119.461 478.981 113.191 476.031 108.901C473.081 104.611 468.861 102.471 463.381 102.471C457.901 102.471 453.741 104.591 450.791 108.821C447.841 113.051 446.341 119.261 446.301 127.441V131.281C446.301 139.321 447.781 145.551 450.731 149.981C453.681 154.411 457.941 156.631 463.481 156.631C469.021 156.631 473.101 154.501 476.021 150.231C478.941 145.961 480.421 139.741 480.451 131.561V127.721L480.461 127.711Z" fill="white"/>
+<path d="M568.34 90.1504V141.98C568.34 150.59 565.65 157.4 560.26 162.41C554.87 167.42 547.51 169.92 538.18 169.92C528.85 169.92 521.7 167.49 516.29 162.62C510.89 157.76 508.13 151.07 508.02 142.57V90.1504H524.23V142.09C524.23 147.24 525.46 151 527.93 153.36C530.4 155.72 533.81 156.9 538.17 156.9C547.29 156.9 551.92 152.11 552.06 142.52V90.1504H568.33H568.34Z" fill="white"/>
+<path d="M624.871 152.63H596.441L591.041 168.84H573.801L603.091 90.1504H618.111L647.561 168.84H630.321L624.861 152.63H624.871ZM600.821 139.49H620.491L610.601 110.04L600.821 139.49Z" fill="white"/>
+<path d="M718.91 168.84H702.7L671.14 117.07V168.84H654.93V90.1504H671.14L702.76 142.03V90.1504H718.92V168.84H718.91Z" fill="white"/>
+<path d="M792.301 103.28H768.201V168.84H751.991V103.28H728.211V90.1504H792.311V103.28H792.301Z" fill="white"/>
+<path d="M348.211 195.881H337.211V219.571H329.811V195.881H318.961V191.131H348.211V195.881Z" fill="white"/>
+<path d="M381.75 207.241H367.55V214.861H384.22V219.571H360.15V191.131H384.17V195.881H367.55V202.661H381.75V207.251V207.241Z" fill="white"/>
+<path d="M424.471 210.09C424.191 213.15 422.761 215.56 420.191 217.32C417.621 219.08 414.231 219.96 410.021 219.96C405.421 219.96 401.801 218.73 399.161 216.28C396.521 213.83 395.201 210.46 395.201 206.17V204.43C395.201 201.7 395.811 199.29 397.021 197.2C398.231 195.11 399.981 193.52 402.241 192.41C404.501 191.3 407.131 190.74 410.121 190.74C414.261 190.74 417.601 191.62 420.131 193.38C422.661 195.14 424.121 197.61 424.521 200.78H417.121C416.941 198.94 416.291 197.61 415.181 196.79C414.071 195.96 412.381 195.55 410.111 195.55C407.651 195.55 405.801 196.25 404.571 197.65C403.341 199.05 402.721 201.22 402.681 204.16V206.31C402.681 209.38 403.271 211.63 404.441 213.05C405.611 214.47 407.471 215.18 410.001 215.18C412.281 215.18 413.991 214.77 415.121 213.94C416.251 213.11 416.891 211.83 417.061 210.1H424.461L424.471 210.09Z" fill="white"/>
+<path d="M466.281 219.571H458.88V207.381H444.461V219.571H437.061V191.131H444.461V202.651H458.88V191.131H466.281V219.571Z" fill="white"/>
+<path d="M509.661 219.571H502.261L487.861 200.861V219.571H480.461V191.131H487.861L502.291 209.881V191.131H509.661V219.571Z" fill="white"/>
+<path d="M553.341 205.99C553.341 208.79 552.721 211.24 551.471 213.35C550.221 215.46 548.431 217.09 546.111 218.23C543.791 219.37 541.121 219.95 538.111 219.95C535.101 219.95 532.481 219.38 530.151 218.25C527.821 217.12 526.011 215.5 524.731 213.4C523.451 211.3 522.801 208.88 522.781 206.14V204.73C522.781 201.93 523.421 199.47 524.691 197.34C525.961 195.21 527.761 193.58 530.091 192.44C532.421 191.3 535.071 190.73 538.071 190.73C541.071 190.73 543.721 191.3 546.051 192.44C548.381 193.58 550.181 195.21 551.451 197.34C552.721 199.47 553.361 201.93 553.361 204.71V205.98L553.341 205.99ZM545.841 204.7C545.841 201.72 545.171 199.45 543.821 197.9C542.471 196.35 540.551 195.58 538.051 195.58C535.551 195.58 533.651 196.34 532.301 197.87C530.951 199.4 530.271 201.64 530.251 204.6V205.99C530.251 208.89 530.921 211.15 532.271 212.75C533.621 214.35 535.561 215.15 538.091 215.15C540.621 215.15 542.481 214.38 543.811 212.84C545.141 211.3 545.821 209.05 545.831 206.09V204.7H545.841Z" fill="white"/>
+<path d="M573.831 214.861H589.541V219.571H566.441V191.131H573.841V214.861H573.831Z" fill="white"/>
+<path d="M629.421 205.99C629.421 208.79 628.801 211.24 627.551 213.35C626.301 215.46 624.511 217.09 622.191 218.23C619.871 219.37 617.201 219.95 614.191 219.95C611.181 219.95 608.561 219.38 606.231 218.25C603.901 217.12 602.091 215.5 600.811 213.4C599.531 211.3 598.881 208.88 598.861 206.14V204.73C598.861 201.93 599.501 199.47 600.771 197.34C602.041 195.21 603.841 193.58 606.171 192.44C608.501 191.3 611.161 190.73 614.151 190.73C617.141 190.73 619.801 191.3 622.131 192.44C624.461 193.58 626.261 195.21 627.531 197.34C628.801 199.47 629.441 201.93 629.441 204.71V205.98L629.421 205.99ZM621.931 204.7C621.931 201.72 621.261 199.45 619.911 197.9C618.561 196.35 616.641 195.58 614.141 195.58C611.641 195.58 609.741 196.34 608.391 197.87C607.041 199.4 606.361 201.64 606.341 204.6V205.99C606.341 208.89 607.011 211.15 608.361 212.75C609.711 214.35 611.651 215.15 614.181 215.15C616.711 215.15 618.571 214.38 619.901 212.84C621.231 211.3 621.911 209.05 621.921 206.09V204.7H621.931Z" fill="white"/>
+<path d="M670.931 215.97C669.601 217.23 667.721 218.21 665.281 218.91C662.851 219.61 660.151 219.95 657.191 219.95C654.081 219.95 651.361 219.41 649.021 218.34C646.681 217.27 644.871 215.71 643.601 213.66C642.321 211.62 641.671 209.21 641.641 206.45V204.52C641.641 201.68 642.241 199.22 643.451 197.15C644.661 195.07 646.401 193.48 648.681 192.38C650.961 191.28 653.621 190.73 656.681 190.73C660.941 190.73 664.271 191.53 666.671 193.14C669.071 194.75 670.491 197.09 670.941 200.16H663.741C663.411 198.53 662.681 197.34 661.561 196.59C660.431 195.84 658.881 195.46 656.911 195.46C654.391 195.46 652.481 196.21 651.161 197.71C649.851 199.21 649.181 201.43 649.161 204.39V206.21C649.161 209.19 649.871 211.44 651.301 212.97C652.731 214.5 654.831 215.26 657.591 215.26C660.351 215.26 662.351 214.79 663.531 213.85V208.95H656.801V204.63H670.931V215.98V215.97Z" fill="white"/>
+<path d="M692.511 219.571H685.111V191.131H692.511V219.571Z" fill="white"/>
+<path d="M728.702 207.241H714.501V214.861H731.172V219.571H707.102V191.131H731.122V195.881H714.501V202.661H728.702V207.251V207.241Z" fill="white"/>
+<path d="M761.851 212.11C761.851 211 761.361 210.15 760.371 209.56C759.381 208.97 757.611 208.34 755.041 207.68C752.471 207.02 750.451 206.37 748.951 205.74C744.871 203.99 742.831 201.65 742.831 198.69C742.831 197.15 743.381 195.78 744.471 194.58C745.561 193.38 747.131 192.43 749.181 191.76C751.231 191.09 753.521 190.74 756.071 190.74C758.621 190.74 760.921 191.11 762.921 191.84C764.931 192.58 766.481 193.61 767.591 194.96C768.701 196.31 769.251 197.82 769.251 199.53H761.851C761.851 198.23 761.331 197.22 760.301 196.49C759.261 195.77 757.811 195.41 755.941 195.41C754.071 195.41 752.731 195.71 751.721 196.32C750.721 196.93 750.221 197.72 750.221 198.71C750.221 199.63 750.811 200.41 751.981 201.03C753.151 201.65 754.891 202.24 757.171 202.79C761.381 203.79 764.441 205.04 766.371 206.52C768.291 208 769.251 209.85 769.251 212.07C769.251 214.53 768.081 216.46 765.721 217.86C763.371 219.26 760.201 219.96 756.231 219.96C753.471 219.96 750.951 219.56 748.691 218.76C746.431 217.96 744.691 216.86 743.501 215.47C742.311 214.08 741.711 212.46 741.711 210.63H749.131C749.131 213.77 751.501 215.34 756.231 215.34C757.991 215.34 759.361 215.06 760.351 214.49C761.341 213.92 761.831 213.13 761.831 212.12L761.851 212.11Z" fill="white"/>
+<defs>
+<linearGradient id="paint0_linear_167_26165" x1="-2.52" y1="-50.44" x2="274.91" y2="352.07" gradientUnits="userSpaceOnUse">
+<stop offset="0.15" stop-color="#ABD3FF"/>
+<stop offset="0.29" stop-color="#2F80ED"/>
+<stop offset="0.49" stop-color="#910CCF"/>
+<stop offset="0.83" stop-color="#FF7646"/>
+</linearGradient>
+</defs>
+</svg>
+    </div>
+    <div class="iso-badges">
+      <div class="iso-badge">ISO<br/>9001<br/>2015</div>
+      <div class="iso-badge">ISO<br/>27001<br/>2022</div>
+    </div>
+  </nav>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-label">Intelligent Digital Infrastructure</div>
+      <h1>Smart Innovation<br/>for <span>Modern</span><br/>Industries</h1>
+      <p class="hero-sub">Transforming complex operations into connected, compliant &amp; intelligent ecosystems — driven by AI, secured by blockchain.</p>
+      <a href="#" class="hero-cta">Explore Platforms →</a>
+    </div>
+
+    <div class="hero-circle-wrap">
+      <div class="hero-circle">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring"></div>
+        <div class="circle-inner">
+          <div class="big">AI</div>
+          <div class="small">+ Blockchain</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wave-sep"></div>
+</header>
+
+<!-- ═══════════ WHAT SETS US APART (Fix 3: white bg, Fix 4: single heading, Fix 5: keypoints only) ═══════════ -->
+<section class="diff-section light-section">
+  <h2>What Sets Us <em>Apart</em></h2>
+
+  <div class="diff-grid">
+    <div class="diff-item"><div class="diff-dot"></div><div class="diff-name">End-to-End Ownership</div></div>
+    <div class="diff-item"><div class="diff-dot"></div><div class="diff-name">Blockchain Backed Trust</div></div>
+    <div class="diff-item"><div class="diff-dot"></div><div class="diff-name">AI First Approach</div></div>
+    <div class="diff-item"><div class="diff-dot"></div><div class="diff-name">Rapid Deployment</div></div>
+    <div class="diff-item"><div class="diff-dot"></div><div class="diff-name">Domain Expertise</div></div>
+    <div class="diff-item"><div class="diff-dot"></div><div class="diff-name">Scalable Architecture</div></div>
+  </div>
+</section>
+
+<!-- ═══════════ CORE PLATFORMS (Fix 4: single heading) ═══════════ -->
+<section class="platforms-section dark-section">
+  <h2>Core Digital <em>Platforms</em></h2>
+
+  <div class="platforms-grid">
+    <div class="platform-card">
+      <div class="platform-icon">🔗</div>
+      <div class="platform-name">Track &amp; Trace Platform</div>
+      <div class="platform-desc">End-to-end visibility and provenance across every product journey.</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-icon">🌿</div>
+      <div class="platform-name">Sustainability &amp; ESG</div>
+      <div class="platform-desc">Verifiable sustainability data and ESG reporting at enterprise scale.</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-icon">📦</div>
+      <div class="platform-name">Procurement &amp; Supply Chain</div>
+      <div class="platform-desc">Intelligent sourcing, supplier insight, and resilient procurement workflows.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SECTORS (Fix 3: white bg, Fix 4: single heading) ═══════════ -->
+<section class="sectors-section light-section">
+  <h2>Sectors We <em>Empower</em></h2>
+
+  <div class="sectors-grid">
+    <div class="sector-item"><div class="sector-dot"></div><div class="sector-name">Pharma &amp; Life Sciences</div></div>
+    <div class="sector-item"><div class="sector-dot"></div><div class="sector-name">Food &amp; Agriculture</div></div>
+    <div class="sector-item"><div class="sector-dot"></div><div class="sector-name">FMCG &amp; Retail</div></div>
+    <div class="sector-item"><div class="sector-dot"></div><div class="sector-name">Manufacturing</div></div>
+    <div class="sector-item"><div class="sector-dot"></div><div class="sector-name">Hospitality &amp; Travel</div></div>
+    <div class="sector-item"><div class="sector-dot"></div><div class="sector-name">Government &amp; Trade</div></div>
+  </div>
+</section>
+
+<!-- ═══════════ TECH SCROLL ═══════════ -->
+<div class="tech-scroll-wrap">
+  <div class="tech-scroll">
+    <span class="tech-scroll-item">Node.js</span>
+    <span class="tech-scroll-item">React.js</span>
+    <span class="tech-scroll-item">React Native</span>
+    <span class="tech-scroll-item">Java</span>
+    <span class="tech-scroll-item">Express.js</span>
+    <span class="tech-scroll-item">Python</span>
+    <span class="tech-scroll-item">MongoDB</span>
+    <span class="tech-scroll-item">MySQL</span>
+    <span class="tech-scroll-item">PostgreSQL</span>
+    <span class="tech-scroll-item">Redis</span>
+    <span class="tech-scroll-item">Agentic AI</span>
+    <span class="tech-scroll-item">Native AI</span>
+    <span class="tech-scroll-item">Ethereum</span>
+    <span class="tech-scroll-item">Hyperledger</span>
+    <span class="tech-scroll-item">Cardano</span>
+    <span class="tech-scroll-item">Node.js</span>
+    <span class="tech-scroll-item">React.js</span>
+    <span class="tech-scroll-item">React Native</span>
+    <span class="tech-scroll-item">Java</span>
+    <span class="tech-scroll-item">Express.js</span>
+    <span class="tech-scroll-item">Python</span>
+    <span class="tech-scroll-item">MongoDB</span>
+    <span class="tech-scroll-item">MySQL</span>
+    <span class="tech-scroll-item">PostgreSQL</span>
+    <span class="tech-scroll-item">Redis</span>
+    <span class="tech-scroll-item">Agentic AI</span>
+    <span class="tech-scroll-item">Native AI</span>
+    <span class="tech-scroll-item">Ethereum</span>
+    <span class="tech-scroll-item">Hyperledger</span>
+    <span class="tech-scroll-item">Cardano</span>
+  </div>
+</div>
+
+<!-- ═══════════ ENGINEERING DEPTH (Fix 4: single heading) ═══════════ -->
+<section class="eng-section dark-section">
+  <h2>Engineering Depth Across <em>AI, Blockchain &amp; Platforms</em></h2>
+
+  <div class="eng-grid">
+    <div class="eng-card">
+      <div class="eng-title">AI &amp; Intelligent Systems</div>
+      <div class="eng-desc">Domain-specific models, agents, and decision systems engineered to operate inside real enterprise workflows.</div>
+      <div class="eng-tags">
+        <span class="eng-tag">Agentic AI</span>
+        <span class="eng-tag">Native AI</span>
+      </div>
+    </div>
+    <div class="eng-card">
+      <div class="eng-title">Blockchain &amp; Trust Infrastructure</div>
+      <div class="eng-desc">Verifiable data, on-chain provenance, and tamper-evident records purpose-built for regulated environments.</div>
+      <div class="eng-tags">
+        <span class="eng-tag">Ethereum</span>
+        <span class="eng-tag">Hyperledger</span>
+        <span class="eng-tag">Cardano</span>
+      </div>
+    </div>
+    <div class="eng-card">
+      <div class="eng-title">Application &amp; Platform Development</div>
+      <div class="eng-desc">Production-grade web, mobile, and API platforms built for scale, security, and seamless integration.</div>
+      <div class="eng-tags">
+        <span class="eng-tag">React.js</span>
+        <span class="eng-tag">Node.js</span>
+        <span class="eng-tag">Python</span>
+        <span class="eng-tag">MongoDB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-left">
+    <h3>Ready to Build the Future?</h3>
+    <p>Let's architect your next intelligent digital platform together.</p>
+  </div>
+  <div class="footer-right">
+    <div class="logo-svg-wrap footer-svg" style="margin-bottom:6px;">
+      <svg width="793" height="318" viewBox="0 0 793 318" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M256.31 317.86C252.91 317.86 249.46 316.97 246.33 315.09L203.52 292.14C200.45 290.49 196.75 290.55 193.73 292.29L155.86 314.09C147.18 319.09 136.39 319.09 127.71 314.09L14.12 248.71C5.41 243.7 0 234.34 0 224.3V93.53C0 83.49 5.41 74.14 14.12 69.12L127.71 3.75C136.39 -1.25 147.18 -1.25 155.86 3.75L269.45 69.13C278.16 74.14 283.57 83.5 283.57 93.54V217.88C283.57 228.43 275.36 237.42 264.82 237.8C253.75 238.19 244.65 229.34 244.65 218.35V106.96C244.65 102.51 242.27 98.4 238.41 96.18L147.99 44.14C144.15 41.93 139.42 41.93 135.58 44.14L45.16 96.18C41.3 98.4 38.92 102.51 38.92 106.96V210.88C38.92 215.33 41.3 219.44 45.16 221.66L135.58 273.7C139.42 275.91 144.15 275.91 147.99 273.7L186.02 251.81C195.17 246.55 204.27 248.02 214.73 253.79L265.92 281.45C274.88 286.82 278.43 298.31 273.51 307.53C269.97 314.16 263.23 317.86 256.31 317.86Z" fill="url(#paint0_linear_footer)"/>
+<path d="M140.169 185.05H102.009L94.759 206.17H71.6191L110.939 103.67H131.109L170.639 206.17H147.499L140.169 185.05ZM107.889 167.95H134.289L121.019 129.58L107.889 167.95Z" fill="#FDFEFF"/>
+<path d="M203.639 206.17H181.879V103.67H203.639V206.17Z" fill="#FDFEFF"/>
+<path d="M370.05 152.63H341.62L336.22 168.84H318.98L348.27 90.1504H363.29L392.74 168.84H375.5L370.04 152.63H370.05ZM346 139.49H365.67L355.78 110.04L346 139.49Z" fill="white"/>
+<path d="M417.341 168.84H401.131V90.1504H417.341V168.84Z" fill="white"/>
+<path d="M496.891 131.281C496.891 138.631 495.701 145.021 493.321 150.441C490.941 155.861 487.651 160.211 483.431 163.491L496.511 173.761L486.191 182.891L469.441 169.431C467.531 169.751 465.551 169.921 463.501 169.921C456.981 169.921 451.161 168.351 446.041 165.221C440.921 162.091 436.961 157.611 434.151 151.791C431.341 145.971 429.921 139.281 429.881 131.711V127.821C429.881 120.071 431.281 113.251 434.071 107.361C436.861 101.471 440.811 96.9506 445.911 93.7906C451.011 90.6406 456.841 89.0605 463.391 89.0605C469.941 89.0605 475.771 90.6406 480.871 93.7906C485.971 96.9406 489.911 101.461 492.711 107.361C495.501 113.251 496.901 120.051 496.901 127.761V131.271L496.891 131.281ZM480.461 127.711C480.461 119.461 478.981 113.191 476.031 108.901C473.081 104.611 468.861 102.471 463.381 102.471C457.901 102.471 453.741 104.591 450.791 108.821C447.841 113.051 446.341 119.261 446.301 127.441V131.281C446.301 139.321 447.781 145.551 450.731 149.981C453.681 154.411 457.941 156.631 463.481 156.631C469.021 156.631 473.101 154.501 476.021 150.231C478.941 145.961 480.421 139.741 480.451 131.561V127.721L480.461 127.711Z" fill="white"/>
+<path d="M568.34 90.1504V141.98C568.34 150.59 565.65 157.4 560.26 162.41C554.87 167.42 547.51 169.92 538.18 169.92C528.85 169.92 521.7 167.49 516.29 162.62C510.89 157.76 508.13 151.07 508.02 142.57V90.1504H524.23V142.09C524.23 147.24 525.46 151 527.93 153.36C530.4 155.72 533.81 156.9 538.17 156.9C547.29 156.9 551.92 152.11 552.06 142.52V90.1504H568.33H568.34Z" fill="white"/>
+<path d="M624.871 152.63H596.441L591.041 168.84H573.801L603.091 90.1504H618.111L647.561 168.84H630.321L624.861 152.63H624.871ZM600.821 139.49H620.491L610.601 110.04L600.821 139.49Z" fill="white"/>
+<path d="M718.91 168.84H702.7L671.14 117.07V168.84H654.93V90.1504H671.14L702.76 142.03V90.1504H718.92V168.84H718.91Z" fill="white"/>
+<path d="M792.301 103.28H768.201V168.84H751.991V103.28H728.211V90.1504H792.311V103.28H792.301Z" fill="white"/>
+<path d="M348.211 195.881H337.211V219.571H329.811V195.881H318.961V191.131H348.211V195.881Z" fill="white"/>
+<path d="M381.75 207.241H367.55V214.861H384.22V219.571H360.15V191.131H384.17V195.881H367.55V202.661H381.75V207.251V207.241Z" fill="white"/>
+<path d="M424.471 210.09C424.191 213.15 422.761 215.56 420.191 217.32C417.621 219.08 414.231 219.96 410.021 219.96C405.421 219.96 401.801 218.73 399.161 216.28C396.521 213.83 395.201 210.46 395.201 206.17V204.43C395.201 201.7 395.811 199.29 397.021 197.2C398.231 195.11 399.981 193.52 402.241 192.41C404.501 191.3 407.131 190.74 410.121 190.74C414.261 190.74 417.601 191.62 420.131 193.38C422.661 195.14 424.121 197.61 424.521 200.78H417.121C416.941 198.94 416.291 197.61 415.181 196.79C414.071 195.96 412.381 195.55 410.111 195.55C407.651 195.55 405.801 196.25 404.571 197.65C403.341 199.05 402.721 201.22 402.681 204.16V206.31C402.681 209.38 403.271 211.63 404.441 213.05C405.611 214.47 407.471 215.18 410.001 215.18C412.281 215.18 413.991 214.77 415.121 213.94C416.251 213.11 416.891 211.83 417.061 210.1H424.461L424.471 210.09Z" fill="white"/>
+<path d="M466.281 219.571H458.88V207.381H444.461V219.571H437.061V191.131H444.461V202.651H458.88V191.131H466.281V219.571Z" fill="white"/>
+<path d="M509.661 219.571H502.261L487.861 200.861V219.571H480.461V191.131H487.861L502.291 209.881V191.131H509.661V219.571Z" fill="white"/>
+<path d="M553.341 205.99C553.341 208.79 552.721 211.24 551.471 213.35C550.221 215.46 548.431 217.09 546.111 218.23C543.791 219.37 541.121 219.95 538.111 219.95C535.101 219.95 532.481 219.38 530.151 218.25C527.821 217.12 526.011 215.5 524.731 213.4C523.451 211.3 522.801 208.88 522.781 206.14V204.73C522.781 201.93 523.421 199.47 524.691 197.34C525.961 195.21 527.761 193.58 530.091 192.44C532.421 191.3 535.071 190.73 538.071 190.73C541.071 190.73 543.721 191.3 546.051 192.44C548.381 193.58 550.181 195.21 551.451 197.34C552.721 199.47 553.361 201.93 553.361 204.71V205.98L553.341 205.99ZM545.841 204.7C545.841 201.72 545.171 199.45 543.821 197.9C542.471 196.35 540.551 195.58 538.051 195.58C535.551 195.58 533.651 196.34 532.301 197.87C530.951 199.4 530.271 201.64 530.251 204.6V205.99C530.251 208.89 530.921 211.15 532.271 212.75C533.621 214.35 535.561 215.15 538.091 215.15C540.621 215.15 542.481 214.38 543.811 212.84C545.141 211.3 545.821 209.05 545.831 206.09V204.7H545.841Z" fill="white"/>
+<path d="M573.831 214.861H589.541V219.571H566.441V191.131H573.841V214.861H573.831Z" fill="white"/>
+<path d="M629.421 205.99C629.421 208.79 628.801 211.24 627.551 213.35C626.301 215.46 624.511 217.09 622.191 218.23C619.871 219.37 617.201 219.95 614.191 219.95C611.181 219.95 608.561 219.38 606.231 218.25C603.901 217.12 602.091 215.5 600.811 213.4C599.531 211.3 598.881 208.88 598.861 206.14V204.73C598.861 201.93 599.501 199.47 600.771 197.34C602.041 195.21 603.841 193.58 606.171 192.44C608.501 191.3 611.161 190.73 614.151 190.73C617.141 190.73 619.801 191.3 622.131 192.44C624.461 193.58 626.261 195.21 627.531 197.34C628.801 199.47 629.441 201.93 629.441 204.71V205.98L629.421 205.99ZM621.931 204.7C621.931 201.72 621.261 199.45 619.911 197.9C618.561 196.35 616.641 195.58 614.141 195.58C611.641 195.58 609.741 196.34 608.391 197.87C607.041 199.4 606.361 201.64 606.341 204.6V205.99C606.341 208.89 607.011 211.15 608.361 212.75C609.711 214.35 611.651 215.15 614.181 215.15C616.711 215.15 618.571 214.38 619.901 212.84C621.231 211.3 621.911 209.05 621.921 206.09V204.7H621.931Z" fill="white"/>
+<path d="M670.931 215.97C669.601 217.23 667.721 218.21 665.281 218.91C662.851 219.61 660.151 219.95 657.191 219.95C654.081 219.95 651.361 219.41 649.021 218.34C646.681 217.27 644.871 215.71 643.601 213.66C642.321 211.62 641.671 209.21 641.641 206.45V204.52C641.641 201.68 642.241 199.22 643.451 197.15C644.661 195.07 646.401 193.48 648.681 192.38C650.961 191.28 653.621 190.73 656.681 190.73C660.941 190.73 664.271 191.53 666.671 193.14C669.071 194.75 670.491 197.09 670.941 200.16H663.741C663.411 198.53 662.681 197.34 661.561 196.59C660.431 195.84 658.881 195.46 656.911 195.46C654.391 195.46 652.481 196.21 651.161 197.71C649.851 199.21 649.181 201.43 649.161 204.39V206.21C649.161 209.19 649.871 211.44 651.301 212.97C652.731 214.5 654.831 215.26 657.591 215.26C660.351 215.26 662.351 214.79 663.531 213.85V208.95H656.801V204.63H670.931V215.98V215.97Z" fill="white"/>
+<path d="M692.511 219.571H685.111V191.131H692.511V219.571Z" fill="white"/>
+<path d="M728.702 207.241H714.501V214.861H731.172V219.571H707.102V191.131H731.122V195.881H714.501V202.661H728.702V207.251V207.241Z" fill="white"/>
+<path d="M761.851 212.11C761.851 211 761.361 210.15 760.371 209.56C759.381 208.97 757.611 208.34 755.041 207.68C752.471 207.02 750.451 206.37 748.951 205.74C744.871 203.99 742.831 201.65 742.831 198.69C742.831 197.15 743.381 195.78 744.471 194.58C745.561 193.38 747.131 192.43 749.181 191.76C751.231 191.09 753.521 190.74 756.071 190.74C758.621 190.74 760.921 191.11 762.921 191.84C764.931 192.58 766.481 193.61 767.591 194.96C768.701 196.31 769.251 197.82 769.251 199.53H761.851C761.851 198.23 761.331 197.22 760.301 196.49C759.261 195.77 757.811 195.41 755.941 195.41C754.071 195.41 752.731 195.71 751.721 196.32C750.721 196.93 750.221 197.72 750.221 198.71C750.221 199.63 750.811 200.41 751.981 201.03C753.151 201.65 754.891 202.24 757.171 202.79C761.381 203.79 764.441 205.04 766.371 206.52C768.291 208 769.251 209.85 769.251 212.07C769.251 214.53 768.081 216.46 765.721 217.86C763.371 219.26 760.201 219.96 756.231 219.96C753.471 219.96 750.951 219.56 748.691 218.76C746.431 217.96 744.691 216.86 743.501 215.47C742.311 214.08 741.711 212.46 741.711 210.63H749.131C749.131 213.77 751.501 215.34 756.231 215.34C757.991 215.34 759.361 215.06 760.351 214.49C761.341 213.92 761.831 213.13 761.831 212.12L761.851 212.11Z" fill="white"/>
+<defs>
+<linearGradient id="paint0_linear_footer" x1="-2.52" y1="-50.44" x2="274.91" y2="352.07" gradientUnits="userSpaceOnUse">
+<stop offset="0.15" stop-color="#ABD3FF"/>
+<stop offset="0.29" stop-color="#2F80ED"/>
+<stop offset="0.49" stop-color="#910CCF"/>
+<stop offset="0.83" stop-color="#FF7646"/>
+</linearGradient>
+</defs>
+</svg>
+    </div>
+    <div class="contact-line">ISO 9001:2015 &nbsp;|&nbsp; ISO 27001:2022 &nbsp;|&nbsp; <span>www.aiquant.in</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
